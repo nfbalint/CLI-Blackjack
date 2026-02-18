@@ -1,9 +1,17 @@
 import json
 
-with open("stats.json", "r") as file:
-    data = json.load(file)
-    
-USERNAME = data.get("name")
+def print_stats():
+    with open("stats.json", "r") as file:
+            data = json.load(file)
+            for key in data:
+                value = data.get(f"{key}")
+                print(f"{key}: {value}")
+
+def get_username():
+    with open("stats.json", "r") as file:
+        data = json.load(file)
+        username = data.get("name")
+        return username
 
 def read_chips():
     try:
